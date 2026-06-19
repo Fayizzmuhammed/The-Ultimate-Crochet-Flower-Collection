@@ -259,5 +259,27 @@ src="https://www.facebook.com/tr?id=1926553474705500&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
+<!-- Subscribe Tracking Code -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const buttons = document.querySelectorAll("a, button");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      if (typeof fbq === 'function') {
+        fbq('track', 'Subscribe');
+      }
+      const href = btn.href;
+      if (href) {
+        e.preventDefault();
+        setTimeout(function(){
+          window.location.href = href;
+        }, 300);
+      }
+    });
+  });
+});
+</script>
+<!-- End Subscribe Tracking Code -->
+
 </body>
 </html>
